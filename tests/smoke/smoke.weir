@@ -1,0 +1,81 @@
+#!/usr/bin/env weir
+
+/// Runs fsy against the fixtures next to this file, from a temp dir outside any global.json
+type Cli = {
+    /// path to the built fsy.dll
+    fsy: string
+    /// fail unless the SDK resolved outside the repo has this major version
+    expectSdkMajor: Option<int>
+}
+
+type Case = {
+    name: string
+    script: string
+    exitCode: int
+    stdout: Option<string>
+    stderr: Option<string>
+    notStderr: Option<string>
+}
+
+let cli = Args.load Cli
+let fsy = Path.normalize (Path.combine pwd cli.fsy)
+let fixtures = Self.scriptPath |> Path.dir
+
+let passing = { name = ""; script = ""; exitCode = 0; stdout = None; stderr = None; notStderr = None }
+
+let cases = [
+    { passing with name = "plain script"; script = "hello.fsx"; stdout = Some "hello from" }
+    { passing with name = "paket dependency"; script = "paket.fsx"; stdout = Some "some snake case" }
+    { passing with name = "framework references"; script = "framework.fsx"; stdout = Some """{"a":1} true HttpClient""" }
+    { passing with name = "script exception"; script = "boom.fsx"; exitCode = 1; stderr = Some "ERROR: config missing: FOO"; notStderr = Some "type initializer" }
+]
+
+let missing label needle lines =
+    match needle with
+    | Some s when not (lines |> Seq.exists (Str.contains s)) -> Some $"{label} lacks '{s}'"
+    | _ -> None
+
+let present label needle lines =
+    match needle with
+    | Some s when lines |> Seq.exists (Str.contains s) -> Some $"{label} has '{s}'"
+    | _ -> None
+
+let check c r =
+    let code = if r.exitCode == c.exitCode then None else Some $"exit code {r.exitCode}, expected {c.exitCode}"
+    [code; missing "stdout" c.stdout r.stdout; missing "stderr" c.stderr r.stderr; present "stderr" c.notStderr r.stderr] |> Seq.choose id
+
+let report name problems r =
+    if Seq.isEmpty problems then
+        print $"PASS {name}"
+        0
+    else
+        print $"FAIL {name}"
+        problems |> Seq.iter (fun p -> print $"  {p}")
+        r.stdout |> Seq.iter (fun l -> print $"  stdout: {l}")
+        r.stderr |> Seq.iter (fun l -> print $"  stderr: {l}")
+        1
+
+let failures =
+    within tmp d
+        Dir.list fixtures |> Seq.iter (fun f -> File.copy f (Path.combine d (Path.fileName f)))
+        within cd d
+            let sdk = dotnet --version | line
+            print $"fsy: {fsy}"
+            print $"default SDK: {sdk}"
+            let sdkMatches = cli.expectSdkMajor |> Option.map (fun m -> sdk |> Str.startsWith $"{m}.") |> Option.defaultValue true
+            if not sdkMatches then fail $"default SDK {sdk} is not the expected major version"
+            let runFailures =
+                cases
+                |> Seq.map (fun c ->
+                    let r = dotnet $fsy run --no-cache $c.script | complete
+                    report c.name (check c r) r)
+                |> Seq.sum
+            let out = Path.combine d "build-out"
+            let app = Path.combine out "paket.dll"
+            let built = dotnet $fsy build --output-dir $out paket.fsx | complete
+            let ran = if built.ok then dotnet $app | complete else built
+            let buildCase = { passing with name = "fsy build"; script = "paket.fsx"; stdout = Some "some snake case" }
+            runFailures + report buildCase.name (check buildCase ran) ran
+
+if failures > 0 then fail $"{failures} smoke test(s) failed"
+print "all smoke tests passed"
