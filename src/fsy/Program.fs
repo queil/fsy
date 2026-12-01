@@ -45,6 +45,20 @@ let useConsoleColor color =
       member _.Dispose() = Console.ResetColor()
   }
 
+let rec unwrap (e: exn) =
+  match e with
+  | :? TargetInvocationException
+  | :? TypeInitializationException when not (isNull e.InnerException) -> unwrap e.InnerException
+  | _ -> e
+
+let rec messages (e: exn) =
+  seq {
+    yield e.Message
+
+    if not (isNull e.InnerException) then
+      yield! messages e.InnerException
+  }
+
 let acquireRestoreLock (lockDir: string) (timeout: TimeSpan) (log: string -> unit) : Async<IDisposable> =
   Directory.CreateDirectory lockDir |> ignore
   let lockFilePath = Path.Combine(lockDir, ".fsy-restore.lock")
@@ -410,6 +424,7 @@ with
     if verbose then
       exn.ToString()
     else
-      $"ERROR: {exn.InnerException.Message}"
+      let msg = unwrap exn |> messages |> String.concat "\n  ---> "
+      $"ERROR: {msg}"
 
   msg |> Console.Error.WriteLine
