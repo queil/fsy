@@ -20,14 +20,14 @@
       },
       "Queil.FSharp.FscHost": {
         "type": "Direct",
-        "requested": "[0.55.0, )",
-        "resolved": "0.55.0",
-        "contentHash": "VZkePVrSN4pXTMyFQi76PfDnvukTZCJnb/Aq5yOfuEymb8kXlVwsxjOcDHiDr1aLVH2QQX+vUkoA7o8sRYI6Pw==",
+        "requested": "[0.56.0, )",
+        "resolved": "0.56.0",
+        "contentHash": "nJQ+jaYyPij4iv9j55g0Pa6EnqS2JvfIC0J7DUmrt5s+O7MM1C6fETryMqf6e6/6kfa/tgw0hAtTOCwCufSy3g==",
         "dependencies": {
           "FSharp.Compiler.Service": "43.13.404",
           "FSharp.Core": "10.1.404",
-          "Queil.FSharp.DependencyManager.Paket": "0.55.0",
-          "Queil.FSharp.Hashing": "0.55.0"
+          "Queil.FSharp.DependencyManager.Paket": "0.56.0",
+          "Queil.FSharp.Hashing": "0.56.0"
         }
       },
       "Chessie": {
@@ -178,19 +178,19 @@
       },
       "Queil.FSharp.DependencyManager.Paket": {
         "type": "Transitive",
-        "resolved": "0.55.0",
-        "contentHash": "RcHI6KTFAqu1+U+FYNr7gJonq5FyQNbAJRqFZc2Nns6djJIUD19PtglTYYsvOekQSTA5O61u8TauSFxtCp30cg==",
+        "resolved": "0.56.0",
+        "contentHash": "w6gH1HqCp702/9v/DWOGfD7UJQdH3P04KqG+sN+GhFi49RK6zpw9J/FLQYSZCQM1w54qbdn0ptzX7TX1E36Qhg==",
         "dependencies": {
           "FSharp.Core": "10.1.404",
           "Paket.Core": "12.0.0",
-          "Queil.FSharp.Hashing": "0.55.0",
+          "Queil.FSharp.Hashing": "0.56.0",
           "System.Security.Cryptography.Pkcs": "10.0.15"
         }
       },
       "Queil.FSharp.Hashing": {
         "type": "Transitive",
-        "resolved": "0.55.0",
-        "contentHash": "zPKh6TXdz+j5m8DBgB7ELYfiSxCeLK1CBXKQaOVrNctRYFOfETzEhDTEnf8d8i4jik5m/zMWQZolNq0QpihjaQ==",
+        "resolved": "0.56.0",
+        "contentHash": "zoCkDTT7+INeHSeY2InrBtA/foCG1CTd6KNvqnnwO2Z9FLlnvvH9RLziO8ppZHDtZIvkQRrfuqCJu7KWc3O1NA==",
         "dependencies": {
           "FSharp.Core": "10.1.404"
         }
