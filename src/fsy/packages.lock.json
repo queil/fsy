@@ -14,20 +14,20 @@
       },
       "FSharp.Core": {
         "type": "Direct",
-        "requested": "[10.1.204, )",
-        "resolved": "10.1.204",
-        "contentHash": "f2HG4CIS+sfFuRY7DYnEa6P/qEW2g4b6O54jcDD9OkDewWlbk7sd2dbL+Enm3/tVSEsMrgQA7m1+smdizBC6fg=="
+        "requested": "[10.1.404, )",
+        "resolved": "10.1.404",
+        "contentHash": "NzyMm8uoa4ULzpQwMcq/4F2zCWGKduuGwxdRSi48kEahNlykKJBUSmb9H/6SFbS0fDd+LqQum0BOkDp8pD8xRg=="
       },
       "Queil.FSharp.FscHost": {
         "type": "Direct",
-        "requested": "[0.54.0, )",
-        "resolved": "0.54.0",
-        "contentHash": "mHVN4JPSIVfUgKtK/CvAfvHTLVWEgNFI+7R0UW02+2O/2yjuwSD1TYPesMKrlOgy874dLIjVSjAmKRgERzqjNw==",
+        "requested": "[0.55.0, )",
+        "resolved": "0.55.0",
+        "contentHash": "VZkePVrSN4pXTMyFQi76PfDnvukTZCJnb/Aq5yOfuEymb8kXlVwsxjOcDHiDr1aLVH2QQX+vUkoA7o8sRYI6Pw==",
         "dependencies": {
-          "FSharp.Compiler.Service": "43.12.204",
-          "FSharp.Core": "10.1.204",
-          "Queil.FSharp.DependencyManager.Paket": "0.54.0",
-          "Queil.FSharp.Hashing": "0.54.0"
+          "FSharp.Compiler.Service": "43.13.404",
+          "FSharp.Core": "10.1.404",
+          "Queil.FSharp.DependencyManager.Paket": "0.55.0",
+          "Queil.FSharp.Hashing": "0.55.0"
         }
       },
       "Chessie": {
@@ -39,12 +39,65 @@
           "NETStandard.Library": "1.6.0"
         }
       },
+      "Fake.Core.Context": {
+        "type": "Transitive",
+        "resolved": "6.2.0",
+        "contentHash": "PbkMxPdNK7bOh/HeclwPIJJkhVTsV4LY6arP3Q0/YvPNBBAMh48sJi4Q9L2sP9AyQJGyoc3PR0QSIrGZoS5LVg==",
+        "dependencies": {
+          "FSharp.Core": "8.0.400"
+        }
+      },
+      "Fake.Core.Environment": {
+        "type": "Transitive",
+        "resolved": "6.2.0",
+        "contentHash": "HZO51ayQHV247h+/twL93gIlpSZ62R5XnatURZaeSk5lmurvvx9SSmHYIvlDDrJVLvrcb82ibcMEf622LJTmTw==",
+        "dependencies": {
+          "FSharp.Core": "8.0.400"
+        }
+      },
+      "Fake.Core.FakeVar": {
+        "type": "Transitive",
+        "resolved": "6.2.0",
+        "contentHash": "2KMpS50xNn0S2nI7q9OhR7kOR5fy2TryRWw3OQjDh08Uw0TJeRnrA8HqhNKPL1j7ZrJftNp4W9Xb8bJMc0kH5w==",
+        "dependencies": {
+          "FSharp.Core": "8.0.400",
+          "Fake.Core.Context": "6.2.0"
+        }
+      },
+      "Fake.Core.String": {
+        "type": "Transitive",
+        "resolved": "6.2.0",
+        "contentHash": "xjmzgCyln9BqOE+Oh31bM3Clej1q/blsx9EdMMhUnSGFLebhDULAVkk0gC5XvmN2T2M1gm8k0DCLtxJmPV0TKw==",
+        "dependencies": {
+          "FSharp.Core": "8.0.400"
+        }
+      },
+      "Fake.Core.Trace": {
+        "type": "Transitive",
+        "resolved": "6.2.0",
+        "contentHash": "BHQKW4GJ6jwi/LBl/BYvjxFcB/sM/tMwdNxdZrdQdcHUybX10fDtZNsMvBLYZNcBNn3DKy3cEb8HSgPBmDt5PQ==",
+        "dependencies": {
+          "FSharp.Core": "8.0.400",
+          "Fake.Core.Environment": "6.2.0",
+          "Fake.Core.FakeVar": "6.2.0"
+        }
+      },
+      "Fake.IO.FileSystem": {
+        "type": "Transitive",
+        "resolved": "6.2.0",
+        "contentHash": "6xEXtytuyLbB+HJKjrfneDTWmb2hzJKRM5POrg1YmUcfbmiaAErL+ZVXiz13OixvvzDj3Tmo0bIs8Ovj/hKFHA==",
+        "dependencies": {
+          "FSharp.Core": "8.0.400",
+          "Fake.Core.String": "6.2.0",
+          "Fake.Core.Trace": "6.2.0"
+        }
+      },
       "FSharp.Compiler.Service": {
         "type": "Transitive",
-        "resolved": "43.12.204",
-        "contentHash": "RT0mncKtzX7w3e1aHoueOVKLUiRGhIbX7sIl4E1DUACbiGkMm3AH7GbIhqkHD3INEALQPQx8O6yNzOG5A1fefA==",
+        "resolved": "43.13.404",
+        "contentHash": "7IzyvbV1GpCY2co8gebO1U7DGtjGQh0sXPSMeSHEujlFIKPKmZ1FpBzaB37K/1DXfkoWOxreylpf7F0RPQcgZA==",
         "dependencies": {
-          "FSharp.Core": "[10.1.204]"
+          "FSharp.Core": "[10.1.404]"
         }
       },
       "Microsoft.NETCore.Platforms": {
@@ -54,8 +107,8 @@
       },
       "Mono.Cecil": {
         "type": "Transitive",
-        "resolved": "0.11.3",
-        "contentHash": "DNYE+io5XfEE8+E+5padThTPHJARJHbz1mhbhMPNrrWGKVKKqj/KEeLvbawAmbIcT73NuxLV7itHZaYCZcVWGg=="
+        "resolved": "0.11.6",
+        "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
       "NETStandard.Library": {
         "type": "Transitive",
@@ -67,78 +120,79 @@
       },
       "Newtonsoft.Json": {
         "type": "Transitive",
-        "resolved": "13.0.1",
-        "contentHash": "ppPFpBcvxdsfUonNcvITKqLl3bqxWbDCZIzDWHzjpdAHRFfZe0Dw9HmA0+za13IdyrgJwpkDTDA9fHaxOrt20A=="
+        "resolved": "13.0.4",
+        "contentHash": "pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A=="
       },
       "NuGet.Common": {
         "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "Oggh2phPUvSa701HVKqQrDPCXa06qQ66vHKzktXT4k6ZmrWy7U2xOleKNOJskAeYGVEErm+39TKKjig1y92wHg==",
+        "resolved": "7.9.0",
+        "contentHash": "OWFEzHpwvgzSaHYmWzfbyTm6oBOy/BFSFEDk73zM9jiJaxdopYZ/DrqIQogaM3F+ZGTppBJffmzu5adetEI/YA==",
         "dependencies": {
-          "NuGet.Frameworks": "5.11.7"
+          "NuGet.Frameworks": "7.9.0"
         }
       },
       "NuGet.Configuration": {
         "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "JwDOb/X4za5CE//0Zk6mefzOLtJi+2VzURao8SWYlbP71JIdnk/0X4zo7hW75UsSC8z/1B9nQbS30jCxt6J01g==",
+        "resolved": "7.9.0",
+        "contentHash": "oY9XZp+TWjOmiGmU4R4JWBRY3F4TAVo7tqPr/z7MOsFcEpdYHMryjNSscoLBxUTR3WmFmYgO0Gvu4eRbz6pzOg==",
         "dependencies": {
-          "NuGet.Common": "5.11.7",
-          "System.Security.Cryptography.ProtectedData": "4.4.0"
+          "NuGet.Common": "7.9.0",
+          "System.Security.Cryptography.ProtectedData": "8.0.0"
         }
       },
       "NuGet.Frameworks": {
         "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "mwIGf5wcIz5p6Muc0vg33x/LQs7ngaOuO8lEY7UZjIrOJur5r+qwu+Ux9MZshF/IV0JhLm698ev9dT2DIyhfng=="
+        "resolved": "7.9.0",
+        "contentHash": "w2adPmgUafmW9ON1MzDjuHmViN0vtiPV48Dz3OE6px8BiGSqrnWHOjwFEPOEPAZx20J1c7bxp90Hxo9l4xGWtw=="
       },
       "NuGet.Packaging": {
         "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "T4GQRKg5D0z3ZQR7s5tvRCG1ObvhPOJUheCTvbph3+YlbDBGOVr9ksjCgGgms2YOk8s3IFXA61pgcWANoqjE4g==",
+        "resolved": "7.9.0",
+        "contentHash": "Q2jxuud5kJLV0rUzsC02iC5ts8QsQu9UVyMvF8lULY3TwHL/W/PrnQ9bQFvMR7jJkzF1uilRPI1o+7VOtc2XMg==",
         "dependencies": {
-          "Newtonsoft.Json": "9.0.1",
-          "NuGet.Configuration": "5.11.7",
-          "NuGet.Versioning": "5.11.7",
-          "System.Security.Cryptography.Pkcs": "5.0.0"
+          "Newtonsoft.Json": "13.0.3",
+          "NuGet.Configuration": "7.9.0",
+          "NuGet.Versioning": "7.9.0",
+          "System.Security.Cryptography.Pkcs": "8.0.1"
         }
       },
       "NuGet.Versioning": {
         "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "zqlxNkLLDBUYKUekymidXkZadnJ3Jero+hBkLmoh8Qrw+mJkFx+XyVsJWTq2/ttirwLNXm+jakM08y+1tL62Qg=="
+        "resolved": "7.9.0",
+        "contentHash": "r4sZuVpVqwSBLe4qYDrnpScqdyctlRXg0HSF5OoCGkeBc8b+o8BBYHuI/u1RoWYX78PbieijU13TBt71/Xf3lw=="
       },
       "Paket.Core": {
         "type": "Transitive",
-        "resolved": "10.3.1",
-        "contentHash": "Ze6aFN4hgz3q755Jd3PCYeRT4Srb903zEWYqiAZQRnCzqLP5DOdeFWo7creXoHN7hFssQbfRb9Movdpdn8o3mA==",
+        "resolved": "12.0.0",
+        "contentHash": "e45dWJ6jAqk7aCV2euatARcL22B6g19bAM935jlXGgjs85zgmWmazj+JkiVph/jYqM5Meg8ZzWt09nD0MFW8/A==",
         "dependencies": {
           "Chessie": "0.6.0",
-          "FSharp.Core": "9.0.101",
-          "Mono.Cecil": "[0.11.3, 0.12.0)",
-          "Newtonsoft.Json": "13.0.1",
-          "Nuget.Packaging": "5.11.6",
-          "System.Net.Http.WinHttpHandler": "5.0.0",
-          "System.Security.Cryptography.ProtectedData": "5.0.0"
+          "FSharp.Core": "9.0.303",
+          "Fake.IO.FileSystem": "[6.2.0, 7.0.0)",
+          "Mono.Cecil": "[0.11.6, 0.12.0)",
+          "Newtonsoft.Json": "13.0.4",
+          "Nuget.Packaging": "7.9.0",
+          "System.Net.Http.WinHttpHandler": "10.0.14",
+          "System.Security.Cryptography.ProtectedData": "10.0.14"
         }
       },
       "Queil.FSharp.DependencyManager.Paket": {
         "type": "Transitive",
-        "resolved": "0.54.0",
-        "contentHash": "GAV6Rk6w3CbHsfLASi01Hj1VJvGeVWxxEXrmbAovob6sgkqfMG42/LIo6xnI2qgtkDrYs9CXXEmWYNR3l+OV9A==",
+        "resolved": "0.55.0",
+        "contentHash": "RcHI6KTFAqu1+U+FYNr7gJonq5FyQNbAJRqFZc2Nns6djJIUD19PtglTYYsvOekQSTA5O61u8TauSFxtCp30cg==",
         "dependencies": {
-          "FSharp.Core": "10.1.204",
-          "NuGet.Packaging": "5.11.7",
-          "Paket.Core": "10.3.1",
-          "Queil.FSharp.Hashing": "0.54.0"
+          "FSharp.Core": "10.1.404",
+          "Paket.Core": "12.0.0",
+          "Queil.FSharp.Hashing": "0.55.0",
+          "System.Security.Cryptography.Pkcs": "10.0.15"
         }
       },
       "Queil.FSharp.Hashing": {
         "type": "Transitive",
-        "resolved": "0.54.0",
-        "contentHash": "4pdJYh5oMisWn9fhrbc9jESi3HSQBlE34b2M7oWu3LmNqXAVKg6QEjN7KMTOf/EEDBbxZrf6CvIIWFg5A7lcug==",
+        "resolved": "0.55.0",
+        "contentHash": "zPKh6TXdz+j5m8DBgB7ELYfiSxCeLK1CBXKQaOVrNctRYFOfETzEhDTEnf8d8i4jik5m/zMWQZolNq0QpihjaQ==",
         "dependencies": {
-          "FSharp.Core": "10.1.204"
+          "FSharp.Core": "10.1.404"
         }
       },
       "System.Configuration.ConfigurationManager": {
@@ -151,191 +205,18 @@
       },
       "System.Net.Http.WinHttpHandler": {
         "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "Mq6dPidztlkEwzjmzK4gtla8N8MTfjCyd0yub/8DY5UbkbV82wU+kiMoBHHjQ2fY70RrdraEoeZFgH915lHJhg=="
+        "resolved": "10.0.14",
+        "contentHash": "TrQ1uB0pty+Mq71Fgh4PWDc7/2Z1YvdDVbG2eWwNCrU8H7FS5IYXHpA+vEnjsGqVhltQUnxAjGB58rXaS4ju0Q=="
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "9TPLGjBCGKmNvG8pjwPeuYy0SMVmGZRwlTZvyPHDbYv/DRkoeumJdfumaaDNQzVGMEmbWtg07zUpSW9q70IlDQ=="
+        "resolved": "10.0.15",
+        "contentHash": "4jEv/lXDuQkh60lPU3hlwASErXdv1ZMKmsxVuBfZWiVKT5Q2QGo58kTa6rN519+PU+m4Hsj1m3yT8fN+Xw0XZw=="
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "HGxMSAFAPLNoxBvSfW08vHde0F9uh7BjASwu6JF9JnXuEPhCY3YUqURn0+bQV/4UWeaqymmrHWV+Aw9riQCtCA=="
-      }
-    },
-    "net9.0": {
-      "Argu": {
-        "type": "Direct",
-        "requested": "[6.*, )",
-        "resolved": "6.2.5",
-        "contentHash": "68vfXYZCcyTFtC11Z26+S4cSyEPiUJ8PL+iGuYpIbCsH+TN27bIxV/QczHXus/+iSCOfjMJsBffBC90mlzKXrw==",
-        "dependencies": {
-          "FSharp.Core": "6.0.0",
-          "System.Configuration.ConfigurationManager": "4.4.0"
-        }
-      },
-      "FSharp.Core": {
-        "type": "Direct",
-        "requested": "[10.1.204, )",
-        "resolved": "10.1.204",
-        "contentHash": "f2HG4CIS+sfFuRY7DYnEa6P/qEW2g4b6O54jcDD9OkDewWlbk7sd2dbL+Enm3/tVSEsMrgQA7m1+smdizBC6fg=="
-      },
-      "Queil.FSharp.FscHost": {
-        "type": "Direct",
-        "requested": "[0.54.0, )",
-        "resolved": "0.54.0",
-        "contentHash": "mHVN4JPSIVfUgKtK/CvAfvHTLVWEgNFI+7R0UW02+2O/2yjuwSD1TYPesMKrlOgy874dLIjVSjAmKRgERzqjNw==",
-        "dependencies": {
-          "FSharp.Compiler.Service": "43.12.204",
-          "FSharp.Core": "10.1.204",
-          "Queil.FSharp.DependencyManager.Paket": "0.54.0",
-          "Queil.FSharp.Hashing": "0.54.0"
-        }
-      },
-      "Chessie": {
-        "type": "Transitive",
-        "resolved": "0.6.0",
-        "contentHash": "EzfvxiU+b9WmW2C1Q4Ns2AX2IAq6I6n8P+Lv4gzKmeDoj8FD+goHLMqwoaE08E91nQwlEzxd9iwkdwf5E5YGCQ==",
-        "dependencies": {
-          "FSharp.Core": "4.0.1.7-alpha",
-          "NETStandard.Library": "1.6.0"
-        }
-      },
-      "FSharp.Compiler.Service": {
-        "type": "Transitive",
-        "resolved": "43.12.204",
-        "contentHash": "RT0mncKtzX7w3e1aHoueOVKLUiRGhIbX7sIl4E1DUACbiGkMm3AH7GbIhqkHD3INEALQPQx8O6yNzOG5A1fefA==",
-        "dependencies": {
-          "FSharp.Core": "[10.1.204]"
-        }
-      },
-      "Microsoft.NETCore.Platforms": {
-        "type": "Transitive",
-        "resolved": "1.0.1",
-        "contentHash": "2G6OjjJzwBfNOO8myRV/nFrbTw5iA+DEm0N+qUqhrOmaVtn4pC77h38I1jsXGw5VH55+dPfQsqHD0We9sCl9FQ=="
-      },
-      "Mono.Cecil": {
-        "type": "Transitive",
-        "resolved": "0.11.3",
-        "contentHash": "DNYE+io5XfEE8+E+5padThTPHJARJHbz1mhbhMPNrrWGKVKKqj/KEeLvbawAmbIcT73NuxLV7itHZaYCZcVWGg=="
-      },
-      "NETStandard.Library": {
-        "type": "Transitive",
-        "resolved": "1.6.0",
-        "contentHash": "ypsCvIdCZ4IoYASJHt6tF2fMo7N30NLgV1EbmC+snO490OMl9FvVxmumw14rhReWU3j3g7BYudG6YCrchwHJlA==",
-        "dependencies": {
-          "Microsoft.NETCore.Platforms": "1.0.1"
-        }
-      },
-      "Newtonsoft.Json": {
-        "type": "Transitive",
-        "resolved": "13.0.1",
-        "contentHash": "ppPFpBcvxdsfUonNcvITKqLl3bqxWbDCZIzDWHzjpdAHRFfZe0Dw9HmA0+za13IdyrgJwpkDTDA9fHaxOrt20A=="
-      },
-      "NuGet.Common": {
-        "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "Oggh2phPUvSa701HVKqQrDPCXa06qQ66vHKzktXT4k6ZmrWy7U2xOleKNOJskAeYGVEErm+39TKKjig1y92wHg==",
-        "dependencies": {
-          "NuGet.Frameworks": "5.11.7"
-        }
-      },
-      "NuGet.Configuration": {
-        "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "JwDOb/X4za5CE//0Zk6mefzOLtJi+2VzURao8SWYlbP71JIdnk/0X4zo7hW75UsSC8z/1B9nQbS30jCxt6J01g==",
-        "dependencies": {
-          "NuGet.Common": "5.11.7",
-          "System.Security.Cryptography.ProtectedData": "4.4.0"
-        }
-      },
-      "NuGet.Frameworks": {
-        "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "mwIGf5wcIz5p6Muc0vg33x/LQs7ngaOuO8lEY7UZjIrOJur5r+qwu+Ux9MZshF/IV0JhLm698ev9dT2DIyhfng=="
-      },
-      "NuGet.Packaging": {
-        "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "T4GQRKg5D0z3ZQR7s5tvRCG1ObvhPOJUheCTvbph3+YlbDBGOVr9ksjCgGgms2YOk8s3IFXA61pgcWANoqjE4g==",
-        "dependencies": {
-          "Newtonsoft.Json": "9.0.1",
-          "NuGet.Configuration": "5.11.7",
-          "NuGet.Versioning": "5.11.7",
-          "System.Security.Cryptography.Cng": "5.0.0",
-          "System.Security.Cryptography.Pkcs": "5.0.0"
-        }
-      },
-      "NuGet.Versioning": {
-        "type": "Transitive",
-        "resolved": "5.11.7",
-        "contentHash": "zqlxNkLLDBUYKUekymidXkZadnJ3Jero+hBkLmoh8Qrw+mJkFx+XyVsJWTq2/ttirwLNXm+jakM08y+1tL62Qg=="
-      },
-      "Paket.Core": {
-        "type": "Transitive",
-        "resolved": "10.3.1",
-        "contentHash": "Ze6aFN4hgz3q755Jd3PCYeRT4Srb903zEWYqiAZQRnCzqLP5DOdeFWo7creXoHN7hFssQbfRb9Movdpdn8o3mA==",
-        "dependencies": {
-          "Chessie": "0.6.0",
-          "FSharp.Core": "9.0.101",
-          "Mono.Cecil": "[0.11.3, 0.12.0)",
-          "Newtonsoft.Json": "13.0.1",
-          "Nuget.Packaging": "5.11.6",
-          "System.Net.Http.WinHttpHandler": "5.0.0",
-          "System.Security.Cryptography.ProtectedData": "5.0.0"
-        }
-      },
-      "Queil.FSharp.DependencyManager.Paket": {
-        "type": "Transitive",
-        "resolved": "0.54.0",
-        "contentHash": "GAV6Rk6w3CbHsfLASi01Hj1VJvGeVWxxEXrmbAovob6sgkqfMG42/LIo6xnI2qgtkDrYs9CXXEmWYNR3l+OV9A==",
-        "dependencies": {
-          "FSharp.Core": "10.1.204",
-          "NuGet.Packaging": "5.11.7",
-          "Paket.Core": "10.3.1",
-          "Queil.FSharp.Hashing": "0.54.0"
-        }
-      },
-      "Queil.FSharp.Hashing": {
-        "type": "Transitive",
-        "resolved": "0.54.0",
-        "contentHash": "4pdJYh5oMisWn9fhrbc9jESi3HSQBlE34b2M7oWu3LmNqXAVKg6QEjN7KMTOf/EEDBbxZrf6CvIIWFg5A7lcug==",
-        "dependencies": {
-          "FSharp.Core": "10.1.204"
-        }
-      },
-      "System.Configuration.ConfigurationManager": {
-        "type": "Transitive",
-        "resolved": "4.4.0",
-        "contentHash": "gWwQv/Ug1qWJmHCmN17nAbxJYmQBM/E94QxKLksvUiiKB1Ld3Sc/eK1lgmbSjDFxkQhVuayI/cGFZhpBSodLrg==",
-        "dependencies": {
-          "System.Security.Cryptography.ProtectedData": "4.4.0"
-        }
-      },
-      "System.Net.Http.WinHttpHandler": {
-        "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "Mq6dPidztlkEwzjmzK4gtla8N8MTfjCyd0yub/8DY5UbkbV82wU+kiMoBHHjQ2fY70RrdraEoeZFgH915lHJhg=="
-      },
-      "System.Security.Cryptography.Cng": {
-        "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "jIMXsKn94T9JY7PvPq/tMfqa6GAaHpElRDpmG+SuL+D3+sTw2M8VhnibKnN8Tq+4JqbPJ/f+BwtLeDMEnzAvRg=="
-      },
-      "System.Security.Cryptography.Pkcs": {
-        "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "9TPLGjBCGKmNvG8pjwPeuYy0SMVmGZRwlTZvyPHDbYv/DRkoeumJdfumaaDNQzVGMEmbWtg07zUpSW9q70IlDQ==",
-        "dependencies": {
-          "System.Security.Cryptography.Cng": "5.0.0"
-        }
-      },
-      "System.Security.Cryptography.ProtectedData": {
-        "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "HGxMSAFAPLNoxBvSfW08vHde0F9uh7BjASwu6JF9JnXuEPhCY3YUqURn0+bQV/4UWeaqymmrHWV+Aw9riQCtCA=="
+        "resolved": "10.0.14",
+        "contentHash": "UuaBUHgmtc9h6CMxaQqFDDJxkS5JVy7XEB+DbtCvD68GFcVM9/AccuNwFpARx8nwCnvjaxzoOBjG3gPz32P1Eg=="
       }
     }
   }
