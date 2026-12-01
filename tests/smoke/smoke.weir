@@ -21,11 +21,13 @@ let cli = Args.load Cli
 let fsy = Path.normalize (Path.combine pwd cli.fsy)
 let fixtures = Self.scriptPath |> Path.dir
 
+let passing = { name = ""; script = ""; exitCode = 0; stdout = None; stderr = None; notStderr = None }
+
 let cases = [
-    { name = "plain script"; script = "hello.fsx"; exitCode = 0; stdout = Some "hello from"; stderr = None; notStderr = None }
-    { name = "paket dependency"; script = "paket.fsx"; exitCode = 0; stdout = Some "some snake case"; stderr = None; notStderr = None }
-    { name = "framework references"; script = "framework.fsx"; exitCode = 0; stdout = Some """{"a":1} true HttpClient"""; stderr = None; notStderr = None }
-    { name = "script exception"; script = "boom.fsx"; exitCode = 1; stdout = None; stderr = Some "ERROR: config missing: FOO"; notStderr = Some "type initializer" }
+    { passing with name = "plain script"; script = "hello.fsx"; stdout = Some "hello from" }
+    { passing with name = "paket dependency"; script = "paket.fsx"; stdout = Some "some snake case" }
+    { passing with name = "framework references"; script = "framework.fsx"; stdout = Some """{"a":1} true HttpClient""" }
+    { passing with name = "script exception"; script = "boom.fsx"; exitCode = 1; stderr = Some "ERROR: config missing: FOO"; notStderr = Some "type initializer" }
 ]
 
 let missing label needle lines =
@@ -43,20 +45,19 @@ let check c r =
     [code; missing "stdout" c.stdout r.stdout; missing "stderr" c.stderr r.stderr; present "stderr" c.notStderr r.stderr] |> Seq.choose id
 
 let report name problems r =
-    let ps = problems |> Seq.freeze
-    if Seq.isEmpty ps then
+    if Seq.isEmpty problems then
         print $"PASS {name}"
         0
     else
         print $"FAIL {name}"
-        ps |> Seq.iter (fun p -> print $"  {p}")
+        problems |> Seq.iter (fun p -> print $"  {p}")
         r.stdout |> Seq.iter (fun l -> print $"  stdout: {l}")
         r.stderr |> Seq.iter (fun l -> print $"  stderr: {l}")
         1
 
 let failures =
     within tmp d
-        Path.glob $"{fixtures}/*.fsx" |> Seq.iter (fun f -> File.copy f (Path.combine d (Path.fileName f)))
+        Dir.list fixtures |> Seq.iter (fun f -> File.copy f (Path.combine d (Path.fileName f)))
         within cd d
             let sdk = dotnet --version | line
             print $"fsy: {fsy}"
@@ -72,8 +73,8 @@ let failures =
             let out = Path.combine d "build-out"
             let app = Path.combine out "paket.dll"
             let built = dotnet $fsy build --output-dir $out paket.fsx | complete
-            let ran = if built.ok then $(dotnet $app | complete) else built
-            let buildCase = { name = "fsy build"; script = "paket.fsx"; exitCode = 0; stdout = Some "some snake case"; stderr = None; notStderr = None }
+            let ran = if built.ok then dotnet $app | complete else built
+            let buildCase = { passing with name = "fsy build"; script = "paket.fsx"; stdout = Some "some snake case" }
             runFailures + report buildCase.name (check buildCase ran) ran
 
 if failures > 0 then fail $"{failures} smoke test(s) failed"
