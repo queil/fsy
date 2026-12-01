@@ -42,7 +42,8 @@ let useConsoleColor color =
   Console.ForegroundColor <- color
 
   { new IDisposable with
-      member _.Dispose() = Console.ResetColor() }
+      member _.Dispose() = Console.ResetColor()
+  }
 
 let acquireRestoreLock (lockDir: string) (timeout: TimeSpan) (log: string -> unit) : Async<IDisposable> =
   Directory.CreateDirectory lockDir |> ignore
@@ -115,7 +116,8 @@ let acquireRestoreLock (lockDir: string) (timeout: TimeSpan) (log: string -> uni
                 log $"Lock released: {lockFilePath}"
               with :? IOException as x ->
                 log $"Failed releasing lock: {lockFilePath}\n%s{x.ToString()}"
-                () }
+                ()
+        }
     | None -> return raise (TimeoutException $"Could not acquire lock on {lockFilePath} within {timeout}")
   }
 
@@ -196,9 +198,12 @@ try
           Symbols = symbols
           Args =
             fun scriptPath refs opts ->
-              [ "--noframework"
+              [
+                "--noframework"
                 "--nowin32manifest"
-                yield! CompilerOptions.Default.Args scriptPath refs opts ] }
+                yield! CompilerOptions.Default.Args scriptPath refs opts
+              ]
+      }
 
     let cacheDirRoot =
       cacheDirOpt
@@ -213,7 +218,8 @@ try
           Verbose = verbose
           Logger = if verbose then Some(fun msg -> printfn $"{msg}") else None
           AutoLoadNugetReferences = cmd.Contains Run || cmd.Contains Build
-          UseCache = true }
+          UseCache = true
+      }
       |> fun opts -> { opts with OutputDir = cacheDirRoot }
 
     let newFilePath, movedWithExtension =
